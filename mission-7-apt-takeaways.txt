@@ -1,0 +1,19 @@
+Mission 7 — apt takeaways (from comments)
+
+Commands worth remembering:
+- apt search <pkg>   → find exact pkg name (e.g. neofetch gone, try neowofetch/fastfetch)
+- apt purge <pkg>    → remove pkg + config files (not just uninstall)
+- apt autoremove     → clean up leftover deps after purge
+- apt update && apt upgrade -y  → skip yes-prompt
+- tree               → visualize dir structure, beats `ls -lR`
+- tree -a | grep x   → tree + filter
+- htop / btop        → interactive process monitor (btop = nicer alt)
+- neofetch is dead   → use neowofetch or fastfetch instead
+
+Distro/pkg-manager notes:
+- Arch (pacman): no purge; use `pacman -Rns <pkg>` for full removal
+- root is just a user on the system
+- apt = Advanced Package Tool; distros mostly differ by pkg manager
+- unvetted AUR packages risky — vet with namcap/aur-scanner before install
+
+Fun extras mentioned: cowsay, cmatrix, cava, sl (train animation on login)

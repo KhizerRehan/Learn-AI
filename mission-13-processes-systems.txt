@@ -1,0 +1,29 @@
+Mission 13 — processes & systems takeaways (from comments)
+
+Commands worth remembering:
+- systemctl enable <service> --now   → enable + start in one shot
+- systemctl -t service               → short for --type=service
+- systemctl list-units --type=service
+- journalctl -b                     → logs since last boot (`| head -n 1` for boot time)
+- journalctl --list-boots           → list boot IDs (use when -b -1 prev-boot fails)
+- who -b                            → last boot time, quick alt
+- pstree                            → process tree view, good "aha" tool
+- ps aux                            → list processes; `man ps` shows sort-by-mem options
+- free -h                           → human-readable mem/resource usage
+- lscpu / lsblk                     → cpu/block-device info
+- btop                              → nicer alt to top/htop, worth installing everywhere
+
+Concepts:
+- systemd = init system (PID 1), origin of all processes on modern linux
+- systemctl = tool to control systemd (start/stop/enable/disable/restart services)
+- journalctl = query systemd's logs, vi-like navigation keys work inside pager
+- old SysV init vs systemd — systemd won, most distros use it now
+- journalctl per-boot viewing can be flaky on RPi (no RTC) / older Ubuntu (jammy) —
+  upgrading to noble (24.04) fixed it for one user
+
+Practical wins from comments:
+- used systemctl + journalctl to debug failing hv-kvp-daemon / hv-vss-daemon services
+- systemd timers replacing old cron jobs for running python scripts
+- htop F-keys can fail to respond over VMware — known interaction issue
+
+Reminder: man pages > memorizing everything, practice repeatedly to retain.
