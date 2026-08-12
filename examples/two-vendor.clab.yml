@@ -1,0 +1,45 @@
+# 2-vendor example topology: Nokia SR Linux <--> Arista cEOS
+#
+# WHAT THIS DOES
+# --------------
+# Creates a tiny lab with two routers from two DIFFERENT vendors, connected by a
+# single virtual cable. This demonstrates "interop" (different vendors talking to
+# each other) and the use of "kinds".
+#
+# HOW TO RUN
+# ----------
+#   sudo containerlab deploy -t two-vendor.clab.yml     # build the lab
+#   sudo containerlab inspect -t two-vendor.clab.yml    # see running nodes
+#   sudo containerlab graph   -t two-vendor.clab.yml    # draw the topology
+#   sudo containerlab destroy -t two-vendor.clab.yml    # tear it all down
+#
+# LOG IN TO A NODE (after deploy)
+# -------------------------------
+#   ssh admin@clab-twovendor-srl       # Nokia SR Linux  (password: NokiaSrl1!)
+#   ssh admin@clab-twovendor-ceos      # Arista cEOS     (password: admin)
+#
+# NOTE ON IMAGES
+# --------------
+# - Nokia SR Linux image is PUBLIC and pulled automatically. No account needed.
+# - Arista cEOS image must be downloaded from arista.com (free account) and
+#   imported with: docker import cEOS-lab.tar.xz ceos:4.32.0F
+#   If you don't have it yet, comment out the "ceos" node and the link below to
+#   run a Nokia-only lab first.
+
+name: twovendor
+
+topology:
+  nodes:
+    # ---- Node 1: Nokia SR Linux (native container kind) ----
+    srl:
+      kind: nokia_srlinux
+      image: ghcr.io/nokia/srlinux:latest
+
+    # ---- Node 2: Arista cEOS (native container kind) ----
+    ceos:
+      kind: arista_ceos
+      image: ceos:4.32.0F
+
+  # ---- Virtual cable connecting the two routers ----
+  links:
+    - endpoints: ["srl:e1-1", "ceos:eth1"]
